@@ -1,4 +1,5 @@
-"""Calcula el precio de varias entradas para un festival.
+""" UT03_A02 Calcula el precio de varias entradas para un festival.
+
 Escribe la función precio_entradas(), que calcula el importe de varias entradas de un festival, y úsala para
 mostrar el importe de cuatro compras:
 • Parámetros: el número de entradas; el precio de cada entrada, que por defecto es 45 €; los gastos de gestión
@@ -13,30 +14,35 @@ VIP de 120 €, y 4 entradas de 30 € compradas en la taquilla, que no cobra ga
 entradas.
 """
 
+# Constante que indica el descuento del carné joven (20 %)
 DESCUENTO_JOVEN = 0.20
 
-def precio_entradas(numero: int, precio: float = 45.0, gastos: float = 2.50,
-                    carne_joven: bool = False) -> float:
-    """Calcula el importe total de una compra de entradas."""
+# funcion que calcula el precio total de las entradas
+def precio_entradas(cantidad_entradas: int, precio: float = 45.0,
+                    gastos_gestion: float = 2.50, carne_joven: bool = False) -> float:
+    """Calcula el importe de varias entradas."""
 
+    #si tiene carnet joven, se hace el descuento
     if carne_joven:
         precio = precio * (1 - DESCUENTO_JOVEN)
-    total = numero * (precio + gastos)
+
+    #calcula el precio total de las entradas incluyendo los gastos de gestion
+    total = cantidad_entradas * (precio + gastos_gestion)
+
+    #devuelve el importe total
     return total
 
+#funcion para que el resultado esté en formato europeo
 def formato_euros(importe: float) -> str:
-    """Devuelve un importe con dos decimales y formato europeo."""
+    """Devuelve un importe con dos decimales, coma decimal y €."""
     resultado = f"{importe:.2f}".replace(".", ",") + " €"
     return resultado
 
-# Programa principal
-
-compra1 = precio_entradas(2)
-compra2 = precio_entradas(3, carne_joven=True)
-compra3 = precio_entradas(1, precio=120)
-compra4 = precio_entradas(4, precio=30, gastos=0, carne_joven=True)
-
-print("2 entradas generales:", formato_euros(compra1))
-print("3 entradas con carné joven:", formato_euros(compra2))
-print("1 abono VIP:", formato_euros(compra3))
-print("4 entradas en taquilla con carné joven:", formato_euros(compra4))
+# muestra el precio de 2 entradas generales
+print("2 entradas generales:", formato_euros(precio_entradas(2)))
+# muestra el precio de tres entradas con carné joven
+print("3 entradas con carné joven:", formato_euros(precio_entradas(3, carne_joven=True)))
+# muestra el precio de 1 abono vip
+print("1 abono VIP:", formato_euros(precio_entradas(1, precio=120)))
+# muestra el precio de 4 entradas de 30 euros sin gastos de gestión y con carnet joven
+print("4 entradas en taquilla con carné joven:", formato_euros(precio_entradas(4, precio=30, gastos_gestion=0, carne_joven=True)))
