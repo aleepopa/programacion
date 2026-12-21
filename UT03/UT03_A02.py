@@ -29,17 +29,14 @@ def formato_euros(importe: float) -> str:
     resultado = f"{importe:.2f}".replace(".", ",") + " €"
     return resultado
 
-def main() -> None:
-    """Calcula y muestra cuatro compras de entradas."""
-    compra1 = precio_entradas(2)
-    compra2 = precio_entradas(3, carne_joven=True)
-    compra3 = precio_entradas(1, precio=120)
-    compra4 = precio_entradas(4, precio=30, gastos=0, carne_joven=True)
+# Programa principal
 
-    print("2 entradas generales:", formato_euros(compra1))
-    print("3 entradas con carné joven:", formato_euros(compra2))
-    print("1 abono VIP:", formato_euros(compra3))
-    print("4 entradas en taquilla con carné joven:", formato_euros(compra4))
+compra1 = precio_entradas(2)
+compra2 = precio_entradas(3, carne_joven=True)
+compra3 = precio_entradas(1, precio=120)
+compra4 = precio_entradas(4, precio=30, gastos=0, carne_joven=True)
 
-if __name__ == "__main__":
-    main()
+print("2 entradas generales:", formato_euros(compra1))
+print("3 entradas con carné joven:", formato_euros(compra2))
+print("1 abono VIP:", formato_euros(compra3))
+print("4 entradas en taquilla con carné joven:", formato_euros(compra4))
