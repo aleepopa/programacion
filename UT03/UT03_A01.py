@@ -13,19 +13,21 @@ Solo el programa lee datos; calcular_nivel() y obtener_rango() devuelven su resu
 nada.
 """
 
+#constante que indica cuantos puntos de xp necesita el 
+#usuario para subir de nivel
 NIVEL_1 = 1000
 
 def mostrar_cabecera(jugador: str) -> None:
     """Muestra la cabecera de la partida del jugador."""
-    texto = f"Partida de {jugador}"
-    print("*" * len(texto))
-    print(texto)
-    print("*" * len(texto))
+    texto = f"Partida de {jugador}" # texto que queremos mostrar
+    print("*" * len(texto)) #calcula long de texto y muestra * segun caracteres tiene
+    print(texto) #muestra nombre de jugador
+    print("*" * len(texto)) # vuelve a mostrar asteriscos debajo
 
 def calcular_nivel(experiencia: int) -> int:
     """Calcula el nivel del jugador según su experiencia."""
-    nivel = experiencia // NIVEL_1 + 1
-    return nivel
+    nivel = experiencia // NIVEL_1 + 1 # divide la xp entre los puntos para subir el nivel, suma 1 porque el jugador ya empieza en el nivel 1
+    return nivel #devuelve el nivel calculado
 
 def obtener_rango(nivel: int) -> str:
     """Devuelve el rango correspondiente al nivel."""
@@ -35,20 +37,20 @@ def obtener_rango(nivel: int) -> str:
         rango = "Veterano"
     else:
         rango = "Leyenda"
-    return rango
+    return rango #devuelve el rango obtenido
 
 def main() -> None:
     """Lee los datos del jugador y muestra su nivel y rango."""
-    jugador = input("Jugador: ")
-    experiencia = int(input("Experiencia: "))
+    jugador = input("Jugador: ") #se le pide el nombre al jugador
+    experiencia = int(input("Experiencia: ")) #se pide la xp y la convierte a entero
 
-    mostrar_cabecera(jugador)
-
-    nivel = calcular_nivel(experiencia)
-    rango = obtener_rango(nivel)
+    mostrar_cabecera(jugador) #se llama a la funcion que muestra la cabecera
+    nivel = calcular_nivel(experiencia) #calcula el nivel del juagdor
+    rango = obtener_rango(nivel) #calcula el rango segun el nivel
 
     print("Nivel:", nivel)
     print("Rango:", rango)
 
-if __name__ == "__main__":
+#Esta condición hace que main() se ejecute caudno se iinicia este archivo
+if __name__ == "__main__":  
     main()
