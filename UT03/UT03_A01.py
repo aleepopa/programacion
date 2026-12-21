@@ -39,18 +39,15 @@ def obtener_rango(nivel: int) -> str:
         rango = "Leyenda"
     return rango #devuelve el rango obtenido
 
-def main() -> None:
-    """Lee los datos del jugador y muestra su nivel y rango."""
-    jugador = input("Jugador: ") #se le pide el nombre al jugador
-    experiencia = int(input("Experiencia: ")) #se pide la xp y la convierte a entero
+# Programa principal
 
-    mostrar_cabecera(jugador) #se llama a la funcion que muestra la cabecera
-    nivel = calcular_nivel(experiencia) #calcula el nivel del juagdor
-    rango = obtener_rango(nivel) #calcula el rango segun el nivel
+jugador = input("Jugador: ")
+experiencia = int(input("Experiencia: "))
 
-    print("Nivel:", nivel)
-    print("Rango:", rango)
+mostrar_cabecera(jugador)
 
-#Esta condición hace que main() se ejecute caudno se iinicia este archivo
-if __name__ == "__main__":  
-    main()
+nivel = calcular_nivel(experiencia)
+rango = obtener_rango(nivel)
+
+print("Nivel:", nivel)
+print("Rango:", rango)
