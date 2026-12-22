@@ -15,6 +15,11 @@ En este repositorio se pueden encontrar:
 - Soluciones a los diferentes ejercicios.
 - Pruebas y ejemplos de código.
 
+## Cómo se ejecutan los ejercicios
+
+Hace falta tener Python instalado. En la terminal:
+
+    python ruta/del/ejercicio.py
 
 ---
 
