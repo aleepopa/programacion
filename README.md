@@ -19,3 +19,5 @@ En este repositorio se pueden encontrar:
 ---
 
 **Nota:** Este repositorio tiene un propósito académico y recoge el trabajo realizado durante el desarrollo del curso.
+
+Texto para el apartado 3 del trabajo de entornos
