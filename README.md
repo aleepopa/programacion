@@ -23,6 +23,4 @@ Hace falta tener Python instalado. En la terminal:
 
 ---
 
-**Nota:** Este repositorio tiene un propósito académico y recoge el trabajo realizado durante el desarrollo del curso.
-
-Texto para el apartado 3 del trabajo de entornos
+Repositorio con informacion de como realizar las pruebas de Git
